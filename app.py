@@ -1,15 +1,20 @@
-﻿from flask import Flask, jsonify
+﻿from flask import Flask
+import os
+
 app = Flask(__name__)
 
 @app.route('/')
 def hello():
-    # Aap isay baad mein "GREEN" kar ke version 2 test kar sakte hain
-    return "<h1>Version 1: My App is BLUE </h1><p>Status: Production Ready with Probes</p>"
+    return """
+    <body style='background-color: #2e6da4; color: white; text-align: center; padding-top: 50px; font-family: sans-serif;'>
+        <h1>Version 1: My App is BLUE </h1>
+        <p>Status: Production Ready | Pod: {pod}</p>
+    </body>
+    """.format(pod=os.getenv('HOSTNAME', 'Unknown'))
 
 @app.route('/health')
-def health_check():
-    # Ye route OpenShift ke Liveness/Readiness probes ke liye hai
-    return jsonify(status="UP"), 200
+def health():
+    return "OK", 200
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080)
