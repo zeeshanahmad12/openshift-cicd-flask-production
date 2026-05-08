@@ -6,9 +6,10 @@ app = Flask(__name__)
 @app.route('/')
 def hello():
     return """
-    <body style='background-color: #2e6da4; color: white; text-align: center; padding-top: 50px; font-family: sans-serif;'>
-        <h1>Version 1: My App is BLUE </h1>
-        <p>Status: Production Ready | Pod: {pod}</p>
+    <body style='background-color: #28a745; color: white; text-align: center; padding-top: 50px; font-family: sans-serif;'>
+        <h1>Version 2: My App is GREEN </h1>
+        <p>Automation Status: Fully Functional</p>
+        <p>Pod Name: {pod}</p>
     </body>
     """.format(pod=os.getenv('HOSTNAME', 'Unknown'))
 
