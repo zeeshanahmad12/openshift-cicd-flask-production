@@ -7,8 +7,10 @@ app = Flask(__name__)
 def hello():
     return """
     <body style='background-color: #28a745; color: white; text-align: center; padding-top: 50px; font-family: sans-serif;'>
-        <h1>Version 2: My App is GREEN </h1>
-        <p>Automation Status: Fully Functional</p>
+        <h1> Automation Success!</h1>
+        <p style='font-size: 24px;'>Version: <b>Green (V2)</b></p>
+        <p>Managed by OpenShift Triggers</p>
+        <hr style='width: 50%;'>
         <p>Pod Name: {pod}</p>
     </body>
     """.format(pod=os.getenv('HOSTNAME', 'Unknown'))
